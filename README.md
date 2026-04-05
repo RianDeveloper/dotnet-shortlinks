@@ -26,8 +26,6 @@ API (по умолчанию см. `launchSettings.json`):
 dotnet run --project src/ShortLinks.Api
 ```
 
-В Development при старте применяются миграции EF Core; файл БД SQLite создаётся рядом с рабочей директорией (см. `ConnectionStrings:Default` в `appsettings.json`).
-
 ## Конфигурация
 
 | Ключ | Назначение |
@@ -45,8 +43,6 @@ dotnet run --project src/ShortLinks.Api
 | `GET` | `/{code}` | Редирект 302 на целевой URL; неизвестный код — 404 |
 | `GET` | `/links/{code}/stats` | Переходы, дата создания, целевой URL |
 
-Ошибки возвращаются в формате [Problem Details](https://www.rfc-editor.org/rfc/rfc7807) (JSON).
-
 ## Тесты
 
 ```bash
@@ -61,5 +57,3 @@ dotnet test
 docker build -t shortlinks .
 docker run --rm -p 8080:8080 shortlinks
 ```
-
-Переменные окружения в образе задают среду Development и базовый URL для ответов API; при необходимости переопределите `App__PublicBaseUrl` и строку подключения.
